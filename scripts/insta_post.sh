@@ -6,6 +6,8 @@
 #  git 기록에는 남습니다. 기록까지 지우려면 GitHub에서 tmp-post 브랜치를 삭제하세요.)
 set -euo pipefail
 IMG="$1"; CAPTION_FILE="$2"
+[ -s "$IMG" ] || { echo "이미지 파일 없음: $IMG"; exit 1; }
+[ -s "$CAPTION_FILE" ] || { echo "캡션 파일 없음/비어 있음: $CAPTION_FILE (게시 중단)"; exit 1; }
 IG_USER="17841457133848153"
 API="https://graph.facebook.com/v21.0"
 REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
