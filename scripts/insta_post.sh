@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# 사용법: scripts/insta_post.sh <이미지.jpg> <캡션.txt>
+# 사용법: [IG_USER=<계정ID>] scripts/insta_post.sh <이미지.jpg> <캡션.txt>
 # 사용자가 게시를 승인한 뒤에만 실행합니다.
 # 1) tmp-post 브랜치에 이미지를 올리고  2) 인스타 게시  3) 바로 이미지를 지우는 커밋을 올립니다.
 # main 브랜치에는 이미지가 남지 않습니다. (이 환경은 브랜치 삭제/강제 푸시가 막혀 있어
 #  git 기록에는 남습니다. 기록까지 지우려면 GitHub에서 tmp-post 브랜치를 삭제하세요.)
 set -euo pipefail
 IMG="$1"; CAPTION_FILE="$2"
-IG_USER="17841457133848153"
+IG_USER="${IG_USER:-17841457133848153}"  # 자전거 계정(balkan_nando): IG_USER=17841461959973519
 API="https://graph.facebook.com/v21.0"
 REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 BR="tmp-post"
