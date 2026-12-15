@@ -60,6 +60,8 @@
 - 커먼즈 접속: 위키미디어 로봇 정책상 User-Agent에 연락처가 있어야 한다(연락처는 예약 작업 설정에만 보관, 저장소에 적지 않음 — 없으면 사용자에게 묻는다).
   원본은 다운로드 제한이 심하니 `upload.wikimedia.org/wikipedia/commons/thumb/<a>/<ab>/<파일>/1920px-<파일>` 썸네일을 쓴다(thumb.wikimedia.org는 막혀 있음).
 - 올린 사진 기록: 2026-12-09 "Mads Pedersen in Tourmalet.jpg"(레이스 포스터 스타일); 2026-12-09 브롬톤 캐러셀 "Brompton ventoux.JPG", "Brompton bicycle folded.jpg", "Brompton tgv avignon.JPG"(여행 일기장 스타일: 크림 종이·테이프·NanumPen·도장); 2026-12-10 "1975 Colnago Super (restored).jpg"(정비소 태그 + 스펙 시트 스타일: JetBrains Mono·NanumBarunpen); 2026-12-11 "Aldo Moser, Giro d'Italia 1965.jpg"(옛날 신문 1면 스타일: 흑백·세피아, NanumMyeongjo, 분홍 포인트); 2026-12-12 "Sa Calobra, Mallorca, España - Flickr - pom'..jpg"(운동 앱 코스 기록 카드 스타일: InterDisplay·NanumSquareEB·반투명 스탯 카드·NanumPen 메모); 2026-12-14 "Paris-Roubaix 2021 KM39 Gianni Moscon.jpg"(35mm 필름 프레임 스타일: 필름 구멍·주황 각인(DejaVu Sans Mono)·NanumBrush).
+- **게시물 1개 = 사진 3~5장 캐러셀 (2026-12-15 사용자 요청)**: 한 주제(같은 선수·장소·자전거·부품 등)로 3~5장을 모아 캐러셀로 올린다.
+  첫 장은 표지(가장 멋진 사진 + 꾸밈), 나머지는 같은 스타일로 가볍게 통일. 모두 1080×1350. 캡션에 장마다 출처를 적는다.
 - 여러 장은 캐러셀: `IG_USER=17841461959973519 scripts/insta_post.sh <캡션파일> <이미지1> <이미지2> ...`(2~10장, 같은 비율).
 - 주제: 로드 자전거 — 레이스·프로 선수, 산 고개·해안도로 라이딩, 클래식 프레임·부품 디테일 등을 번갈아.
   이미 올린 사진(최근 캡션의 출처)과 겹치지 않게 한다. 해상도 1080px 이상 원본만.
