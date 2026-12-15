@@ -11,7 +11,7 @@
 3. **게시 전 확인 (필수)**: 최종 이미지, 피드 3×3 미리보기(`python3 -I scripts/feed_preview.py <이미지> <출력>`),
    캡션 전문을 보여주고 승인을 받는다.
    사용자가 명확히 승인("올려줘", "승인" 등)하기 전에는 절대 게시하지 않는다. 수정 요청이 오면 고쳐서 다시 확인받는다.
-4. **게시**: 승인 후 `scripts/insta_post.sh <이미지> <캡션파일>` 실행.
+4. **게시**: 승인 후 `scripts/insta_post.sh <캡션파일> <이미지1> [이미지2 ...]` 실행 (2장 이상이면 캐러셀).
    - 임시 브랜치에 사진을 올려 게시하고, 끝나면(실패해도) 임시 브랜치를 **바로 삭제**한다.
 5. **보고**: 게시물 링크(permalink)와 GitHub 사진 삭제 여부를 알려준다.
 
@@ -50,7 +50,7 @@
 
 ## 자전거 계정 (oneshot_bike, 옛 아이디 balkan_nando) — "오늘 자전거 사진 올려줘"
 - **insta-bike 환경에서만** 작업한다. 이 환경의 graph.facebook.com 토큰은 balkan_nando 전용(산타맨 접근 불가).
-  게시: `IG_USER=17841461959973519 scripts/insta_post.sh <이미지> <캡션파일>`.
+  게시: `IG_USER=17841461959973519 scripts/insta_post.sh <캡션파일> <이미지>` (인자 순서: 캡션 먼저).
   Default 환경(산타맨 토큰)에서는 자전거 게시를 하지 않는다.
 - 피드 확인·미리보기도 이 계정 기준: `GET /17841461959973519/media?fields=media_url,caption,timestamp`.
 - **사진은 저작권 문제없는 무료 이미지만**: 위키미디어 커먼즈(commons.wikimedia.org API)에서
@@ -60,7 +60,7 @@
 - 커먼즈 접속: 위키미디어 로봇 정책상 User-Agent에 연락처가 있어야 한다(연락처는 예약 작업 설정에만 보관, 저장소에 적지 않음 — 없으면 사용자에게 묻는다).
   원본은 다운로드 제한이 심하니 `upload.wikimedia.org/wikipedia/commons/thumb/<a>/<ab>/<파일>/1920px-<파일>` 썸네일을 쓴다(thumb.wikimedia.org는 막혀 있음).
 - 올린 사진 기록: 2026-12-09 "Mads Pedersen in Tourmalet.jpg"(레이스 포스터 스타일); 2026-12-09 브롬톤 캐러셀 "Brompton ventoux.JPG", "Brompton bicycle folded.jpg", "Brompton tgv avignon.JPG"(여행 일기장 스타일: 크림 종이·테이프·NanumPen·도장); 2026-12-10 "1975 Colnago Super (restored).jpg"(정비소 태그 + 스펙 시트 스타일: JetBrains Mono·NanumBarunpen); 2026-12-11 "Aldo Moser, Giro d'Italia 1965.jpg"(옛날 신문 1면 스타일: 흑백·세피아, NanumMyeongjo, 분홍 포인트); 2026-12-12 "Sa Calobra, Mallorca, España - Flickr - pom'..jpg"(운동 앱 코스 기록 카드 스타일: InterDisplay·NanumSquareEB·반투명 스탯 카드·NanumPen 메모); 2026-12-14 "Paris-Roubaix 2021 KM39 Gianni Moscon.jpg"(35mm 필름 프레임 스타일: 필름 구멍·주황 각인(DejaVu Sans Mono)·NanumBrush).
-- 여러 장은 캐러셀: `IG_USER=17841461959973519 scripts/insta_carousel.sh <캡션> <이미지1> <이미지2> ...`(2~10장, 같은 비율).
+- 여러 장은 캐러셀: `IG_USER=17841461959973519 scripts/insta_post.sh <캡션파일> <이미지1> <이미지2> ...`(2~10장, 같은 비율).
 - 주제: 로드 자전거 — 레이스·프로 선수, 산 고개·해안도로 라이딩, 클래식 프레임·부품 디테일 등을 번갈아.
   이미 올린 사진(최근 캡션의 출처)과 겹치지 않게 한다. 해상도 1080px 이상 원본만.
 - **꾸미기 (사용자 요청)**: 가벼운 보정 + 이모티콘 + 멋진 글씨로 꾸민다. 꾸밈 주제는 매번 바꾼다
