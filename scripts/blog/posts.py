@@ -94,6 +94,48 @@ POSTS = {
   tags="#캄파뇰로 #campagnolo #자전거부품 #클래식자전거 #로드바이크"),
 }
 
+# ---- 2026-12-15: 쪼갠 중복 사진 대신 관련 사진으로 교체 ----
+P = POSTS
+P["01_tourmalet"]["sections"] = [
+  ("01", "오늘의 피드 컷", [["out/bike1.jpg"]], ["레이스 포스터처럼 꾸민 인스타 피드 컷", "고도 배지와 굵은 이탤릭 제목으로 **속도감** 있게"]),
+  ("02", "무지개 줄의 주인", [[("dl/Mads_Pedersen_in_Tourmalet.jpg", None)]], ["Lidl-Trek 팀 **매즈 페데르센**, 2023 투르 드 프랑스 6구간", "소매 끝 무지개 줄은 2019년 도로 세계 챔피언의 표시", "트렉 에어로 바이크 + 본트래거 에올러스 딥림 휠"]),
+  ("03", "정상 표지판", [[("dl8/Col_du_Tourmalet_Panneau.jpg", None)]], ["정상에 서 있는 자전거 이정표", "표고차 1,265m · 오르막 16.9km · 평균 경사 **7.5%**", "(표지판에 적힌 한쪽 오르막 기준)"]),
+  ("04", "피레네의 길", [[("dl8/00_0847_Col_du_Tourmalet_in_the_Pyrenees.jpg", None)]], ["D918 도로를 따라 구불구불 이어지는 고개", "1910년 처음 등장한 뒤 투르 드 프랑스에서", "**가장 많이 오른** 전설의 오르막"]),
+]
+P["01_tourmalet"]["sources"] = ["Shougissime  —  \"Mads Pedersen in Tourmalet.jpg\"  (CC BY-SA 4.0)", "René Hourdry  —  \"Col du Tourmalet Panneau.jpg\"  (CC BY-SA 4.0)", "W. Bulach  —  \"00 0847 Col du Tourmalet in the Pyrenees.jpg\"  (CC BY-SA 4.0)", "보정·편집 이미지도 CC BY-SA 4.0으로 공유합니다."]
+
+P["03_colnago"]["sections"] = [
+  ("01", "오늘의 피드 컷", [["out/colnago.jpg"]], ["정비소 태그 + 스펙 시트 스타일", "타자기 글씨로 **부품 정보**를 정리했어요"]),
+  ("02", "1975 콜나고 슈퍼", [[("dl3/1975_Colnago_Super_(restored).jpg", (0.0, 0.18, 1.0, 0.72))]], ["러그로 이음새를 잇는 **클래식 강철 프레임**", "체인 쪽 체인스테이·드롭아웃은 크롬 도금", "도장은 캐나다 몬트리올 마리노니에서 다시"]),
+  ("03", "맨 프레임", [[("dl8/Colango_bicycle_frame.jpg", None)]], ["부품을 다 떼어낸 빨간 콜나고 프레임", "탑튜브 · 다운튜브 · 시트튜브의 **다이아몬드** 구조", "자전거의 뼈대만 보면 이렇게 단순해요"]),
+  ("04", "강철에서 카본으로", [[("dl8/Colnago_carbon_frame.JPG", (0.0, 0.1, 1.0, 0.85))]], ["요즘 콜나고는 카본 프레임", "헤드튜브의 **클로버(에이스 오브 클럽스)** 마크는 그대로", "1972년 메르크스의 아워 레코드 자전거도 콜나고"]),
+]
+P["03_colnago"]["sources"] = ["WulfsLayer42  —  \"1975 Colnago Super (restored).jpg\"  (CC BY-SA 4.0)", "Krzysztof Blachnicki  —  \"Colango bicycle frame.jpg\"  (CC BY-SA 3.0)", "Keanu @ no:wp  —  \"Colnago carbon frame.JPG\"  (CC BY-SA 3.0)", "보정·편집 이미지도 각 원본과 같은 CC BY-SA로 공유합니다."]
+
+P["04_stelvio"]["sections"] = [
+  ("01", "오늘의 피드 컷", [["out/stelvio.jpg"]], ["옛날 신문 1면 스타일", "흑백 사진 · 명조 활자 · **호외** 느낌"]),
+  ("02", "그날의 사진", [[("dl4/Aldo_Moser,_Giro_d'Italia_1965.jpg", None)]], ["마이노(Maino) 팀 **알도 모세르**", "훗날 전설이 된 프란체스코 모세르의 형", "6월인데 눈 벽 사이로 행군 중"]),
+  ("03", "48개의 헤어핀", [[("dl8/Stelvio_tornanti.JPG", None)]], ["눈이 녹은 여름의 스텔비오 북쪽(알토 아디제) 오르막", "해발 **2,757m**, 알프스에서 두 번째로 높은 포장 고개", "북쪽 오르막에만 헤어핀이 48개"]),
+  ("04", "치마 코피", [[("dl8/Fausto_Coppi,_Tour_de_France_1952_05.jpg", (0.0, 0.0, 1.0, 0.8)), ("dl8/Fausto_Coppi_Stelvio.jpg", (0.0, 0.0, 1.0, 0.75))]], ["왼쪽: 1952년 투르 드 프랑스의 **파우스토 코피**", "오른쪽: 스텔비오 고개에 있는 코피 기념비", "지로의 최고 지점 영예 '치마 코피'는 그의 이름에서"]),
+]
+P["04_stelvio"]["sources"] = ["Giorgio Lotti (Mondadori Publishers)  —  \"Aldo Moser, Giro d'Italia 1965.jpg\"  (Public domain)", "Gabri80  —  \"Stelvio tornanti.JPG\"  (Public domain)", "J.D. Noske (Anefo)  —  \"Fausto Coppi, Tour de France 1952 05.jpg\"  (CC0)", "Andreas Stiasny  —  \"Fausto Coppi Stelvio.jpg\"  (CC BY-SA 3.0)", "CC BY-SA 사진의 보정·편집본은 같은 라이선스로 공유합니다."]
+
+P["05_sacalobra"]["sections"] = [
+  ("01", "오늘의 피드 컷", [["out/calobra.jpg"]], ["운동 앱 코스 기록 카드 스타일", "거리 · 오르막 · 평균 경사를 **스탯 카드**로"]),
+  ("02", "코스 전체", [[("dl5/Sa_Calobra,_Mallorca,_España_-_Flickr_-_pom'..jpg", None)]], ["거리 약 **9.4km** · 오르막 약 680m · 평균 약 7%", "(수치는 자료마다 조금씩 달라요)", "도로 위 작은 점들이 전부 라이더!"]),
+  ("03", "위에서 본 헤어핀", [[("dl5/Sa_Calobra_(2016.05.17).jpg", None)]], ["트라문타나 산맥 바위 사이로 내려가는 길", "바다까지 S자 커브가 **줄줄이**", "길이 자기 위를 지나가는 넥타이 매듭 구간이 명물"]),
+  ("04", "길의 끝, 바다", [[("dl8/Port_de_Sa_Calobra,_Escorca,_Mallorca,_España.JPG", None), ("dl8/Cala_de_sa_Calobra_01.jpg", (0.1, 0.0, 0.9, 1.0))]], ["왼쪽: 길 끝의 작은 항구 **포르트 데 사 칼로브라**", "오른쪽: 토렌트 데 파레이스 하구로 가는 길", "내려온 만큼 다시 올라가야 하는 게 함정"]),
+]
+P["05_sacalobra"]["sources"] = ["Pom' from France  —  \"Sa Calobra, Mallorca, España - Flickr - pom'.\"  (CC BY-SA 2.0)", "Geir Hval  —  \"Sa Calobra (2016.05.17).jpg\"  (CC BY-SA 4.0)", "Lolagt  —  \"Port de Sa Calobra, Escorca, Mallorca, España.JPG\"  (CC BY-SA 3.0)", "Olaf Tausch  —  \"Cala de sa Calobra 01.jpg\"  (CC BY 3.0)", "보정·편집 이미지도 각 원본과 같은 라이선스로 공유합니다."]
+
+P["06_roubaix"]["sections"] = [
+  ("01", "오늘의 피드 컷", [["out/roubaix.jpg"]], ["35mm 필름 한 컷 스타일", "필름 구멍과 **주황 각인**, 붓글씨 한 줄"]),
+  ("02", "INEOS의 모스콘", [[("dl6/Paris-Roubaix_2021_KM39_Gianni_Moscon.jpg", None)]], ["코로나로 4월이 아닌 **10월**에 열린 2021년 대회", "모스콘은 혼자 앞서 달렸지만 펑크와 낙차로 4위", "우승은 첫 출전한 소니 콜브렐리"]),
+  ("03", "같은 날 같은 진흙", [[("dl6/Paris-Roubaix_2021_KM39_Greg_Van_Avermaet.jpg", None)]], ["같은 지점에서 찍힌 **그렉 반 아버마트**", "흰 저지가 진흙색이 된 2021년의 북쪽의 지옥", "사람도 자전거도 세차 필수"]),
+  ("04", "마른 돌길의 파리-루베", [[("dl6/Paris-Roubaix_2024_secteur_12_groupe_de_chasse.jpg", None)]], ["2024년 대회, 12번 파베 구간의 추격 그룹", "날씨가 좋으면 진흙 대신 **먼지와 진동**", "우승 트로피는 진짜 돌덩이(코블스톤)"]),
+]
+P["06_roubaix"]["sources"] = ["Felouch Kotek  —  \"Paris-Roubaix 2021 KM39 Gianni Moscon.jpg\"  (CC BY-SA 4.0)", "Felouch Kotek  —  \"Paris-Roubaix 2021 KM39 Greg Van Avermaet.jpg\"  (CC BY-SA 4.0)", "Felouch Kotek  —  \"Paris-Roubaix 2024 secteur 12 groupe de chasse.jpg\"  (CC0)", "보정·편집 이미지도 원본과 같은 라이선스로 공유합니다."]
+
 def build(key, out):
     p = POSTS[key]; pg = Page()
     pg.header(p["no"], p["title"], p["sub"], p["date"])

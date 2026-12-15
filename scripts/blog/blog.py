@@ -44,6 +44,14 @@ def parallelogram(d, x, y, w, h, fill, k=None):
     k = h * 0.35 if k is None else k
     d.polygon([(x + k, y), (x + w + k, y), (x + w, y + h), (x, y + h)], fill=fill)
 
+def draw_mixed(d, xy, text, kof, latf, fill):
+    """한글은 나눔, 그 밖의 글자(é, ñ 등)는 Inter로 그리기"""
+    x, y = xy
+    for ch in text:
+        f = kof if ("\uac00" <= ch <= "\ud7a3" or ch in "·") else latf
+        d.text((x, y + (2 if f is latf else 0)), ch, font=f, fill=fill)
+        x += d.textlength(ch, font=f)
+
 class Page:
     def __init__(self):
         self.im = Image.new("RGB", (W, 30000), BG)
@@ -173,7 +181,7 @@ class Page:
         t = slant_text("PHOTO SOURCE  /  WIKIMEDIA COMMONS", F("InterDisplay-ExtraBoldItalic", 20), ACC, 0)
         self.paste(t, 110, y); y += 44
         for s in sources:
-            d.text((110, y), s, font=fm, fill=(210, 210, 210)); y += 34
+            draw_mixed(d, (110, y), s, fm, F("Inter-Regular", 20), (210, 210, 210)); y += 34
         y += 30
         d.text((110, y), tags, font=F("NanumBarunGothic", 22), fill=(150, 150, 150))
         self.y = top + h + 50
