@@ -162,8 +162,21 @@ class Page:
         d = self.d
         fn = F("NanumBarunGothic", 25)
         fm = F("NanumBarunGothic", 21)
+        # 긴 출처·태그는 폭에 맞게 줄바꿈
+        def wrap(text, font, width=W - 220):
+            out, cur = [], ""
+            for w in text.split(" "):
+                t = (cur + " " + w) if cur else w
+                if cur and d.textlength(t, font=font) > width:
+                    out.append(cur); cur = "    " + w if font is fm else w
+                else:
+                    cur = t
+            return out + [cur]
+        sources = [ln for s in sources for ln in wrap(s, fm)]
+        ftag = F("NanumBarunGothic", 22)
+        tag_lines = wrap(tags, ftag)
         # 높이 계산
-        h = 80 + len(msg_lines) * 46 + 60 + 40 + len(sources) * 34 + 50 + 40 + 60
+        h = 80 + len(msg_lines) * 46 + 60 + 40 + len(sources) * 34 + 50 + len(tag_lines) * 34 - 30
         d.rectangle((50, top, W - 50, top + h), fill=INK)
         d.polygon([(W - 50 - 220, top), (W - 50, top), (W - 50, top + 90)], fill=ACC)
         y = top + 60
@@ -183,7 +196,8 @@ class Page:
         for s in sources:
             draw_mixed(d, (110, y), s, fm, F("Inter-Regular", 20), (210, 210, 210)); y += 34
         y += 30
-        d.text((110, y), tags, font=F("NanumBarunGothic", 22), fill=(150, 150, 150))
+        for ln in tag_lines:
+            d.text((110, y), ln, font=ftag, fill=(150, 150, 150)); y += 34
         self.y = top + h + 50
         # 맨 아래 브랜드 줄
         t = slant_text("ONESHOT_BIKE  —  RIDE FAST, READ SLOW", F("InterDisplay-BlackItalic", 22), INK, 0)
