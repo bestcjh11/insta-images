@@ -92,6 +92,36 @@ POSTS = {
   tags="#타임트라이얼 #timetrial #세계선수권 #innsbruck2018 #TT바이크 #로드바이크 #자전거스타그램 #cycling"),
 }
 
+EM = "dl15/"
+GB = "dl16/Col_du_Galibier,_France_("
+POSTS.update({
+"14_merckx": dict(
+  no="№14", title=["식인종의", "자전거 설계도"], sub="EDDY MERCKX  ·  THE CANNIBAL  ·  BELGIUM", date="2026.12.23",
+  intro=["벨기에의 **에디 메르크스**, 별명은 '식인종'", "다 이기려고 해서 붙은 별명이에요", "투르 5회 · 지로 5회 우승의 전설"],
+  sections=[
+    ("01", "오늘의 피드 컷", [["out/em1.jpg", "out/em2.jpg"]], ["파란 설계도(블루프린트) 스타일", "모눈 · 치수선 · **도면 표제란**"]),
+    ("02", "페마 스틸 자전거", [[(EM + "Faema_steel_racing_bike_used_by_Eddy_Merckx_(26068021782).jpg", None)]], ["메르크스가 탔던 **페마(Faema)** 레이싱 자전거", "페마는 이탈리아 커피 머신 회사", "1968~1970년 메르크스 팀의 스폰서"]),
+    ("03", "7-일레븐 팀 자전거", [[(EM + "1989_7-Eleven_TEAM_-_Eddy_Merckx_1-10.JPG", None)]], ["은퇴 후 1980년에 세운 **에디 메르크스 사이클스**", "1989년 미국 프로팀 7-일레븐의 팀 자전거", "61cm 사이즈, 시리얼 A9816"]),
+    ("04", "박물관의 트랙 자전거", [[(EM + "Wiemu12.jpg", None), (EM + "Wiemu24.jpg", None)]], ["벨기에 루셀라레 국립 자전거 박물관", "왼쪽 1984년, 오른쪽 1983년 (커먼즈 설명 기준)", "기어 하나 고정, **브레이크 없음**"]),
+  ],
+  msg=["다 이겨버려서", "별명이 **식인종**"],
+  sources=["Ged Carroll  —  \"Faema steel racing bike used by Eddy Merckx (26068021782)\"  (CC BY 2.0)", "PD7400-pusher  —  \"1989 7-Eleven TEAM - Eddy Merckx 1-10\"  (Public domain)", "Nicola  —  \"Wiemu12\", \"Wiemu24\"  (CC BY-SA 3.0)", "CC BY-SA 사진의 보정·편집본은 같은 라이선스로 공유합니다."],
+  tags="#에디메르크스 #eddymerckx #빈티지자전거 #트랙자전거 #클래식자전거 #로드바이크 #자전거스타그램 #cycling"),
+
+"15_galibier": dict(
+  no="№15", title=["눈 덮인 고개에서", "메리 크리스마스"], sub="COL DU GALIBIER  ·  2,642 m  ·  JOYEUX NOËL", date="2026.12.24",
+  intro=["프랑스 알프스의 **콜 뒤 갈리비에**, 해발 2,642m", "1911년 투르 드 프랑스에 처음 등장", "겨울엔 눈 때문에 길이 닫혀요"],
+  sections=[
+    ("01", "오늘의 피드 컷", [["out/noel1.jpg", "out/noel3.jpg"]], ["눈 내리는 크리스마스 카드 스타일", "눈송이 · 빨간 라벨 · **김 서린 유리 카드**"]),
+    ("02", "6월의 눈 벽", [[(GB + "7956779848).jpg", None), (GB + "7956881272).jpg", None)]], ["6월인데도 길가에 남은 **눈 벽**", "정상 쪽은 구름 속", "(눈송이는 크리스마스 꾸밈이에요)"]),
+    ("03", "도로 위 응원 편지", [[(GB + "7956904430).jpg", None), (GB + "7956955794).jpg", None)]], ["'ALLEZ ANDY FRANK' + 룩셈부르크 국기", "슐렉 형제 응원, 2011년 18구간 **앤디 슐렉** 우승", "바닥엔 커다란 영국 국기도"]),
+    ("04", "정상까지 8.7km", [[("dl16/Panneaux_cyclistes_et_C14_Col_du_Galibier_ouvert_au_Lautaret.jpg", None)]], ["라우타레 쪽 자전거 표지판", "지금 해발 2,060m · 다음 1km 평균 **5.3%**", "남은 거리 세면서 올라가요"]),
+  ],
+  msg=["다리는 산타한테", "**선물로** 달라고 하기"],
+  sources=["Robbie Shade  —  \"Col du Galibier, France\" (7956779848), (7956881272), (7956904430), (7956955794)  (CC BY 2.0)", "Marc Mongenet  —  \"Panneaux cyclistes et C14 Col du Galibier ouvert au Lautaret\"  (CC BY-SA 4.0)", "CC BY-SA 사진의 보정·편집본은 같은 라이선스로 공유합니다."],
+  tags="#갈리비에 #colgalibier #투르드프랑스 #알프스 #업힐 #메리크리스마스 #로드바이크 #자전거스타그램"),
+})
+
 if __name__ == "__main__":
     posts.POSTS.update(POSTS)
     for k in sys.argv[2:] or list(POSTS):
