@@ -122,6 +122,48 @@ POSTS.update({
   tags="#갈리비에 #colgalibier #투르드프랑스 #알프스 #업힐 #메리크리스마스 #로드바이크 #자전거스타그램"),
 })
 
+SB = "dl17/Strade_Bianche-"
+BR = "dl18/"
+VX = "dl19/"
+POSTS.update({
+"16_strade": dict(
+  no="№16", title=["하얀 자갈길", "스트라데 비안케"], sub="STRADE BIANCHE  ·  SIENA  ·  2022.03.05", date="2026.12.25",
+  intro=["이탈리아 토스카나 시에나 근처, 매년 3월 초", "포장 안 된 하얀 자갈길 '스테라토'가 섞인 원데이 레이스", "2007년 시작, 에로이카에서 영감"],
+  sections=[
+    ("01", "오늘의 피드 컷", [["out/sb1.jpg", "out/sb4.jpg"]], ["레이스 입장권 티켓 스타일", "크림 종이 · 절취선 · **테라코타 테두리**"]),
+    ("02", "흙먼지 속 펠로톤", [[(SB + "30_(51963366107).jpg", None)]], ["저 하얀 가루가 다 **자갈길 먼지**", "얼굴에 밀가루 뒤집어쓴 줄"]),
+    ("03", "토스카나 시골길", [[(SB + "24_(51964654559).jpg", None), (SB + "25_(51964654379).jpg", None)]], ["시골집 옆 자갈길 내리막", "초록 밭 사이 **하얀 길**로 줄줄이"]),
+    ("04", "결승은 시에나", [[(SB + "41_(51964370971).jpg", None)]], ["중세 도시 좁은 골목 오르막", "**피아차 델 캄포** 광장에서 끝나요", "2022년 우승은 타데이 포가차르"]),
+  ],
+  msg=["다음엔 흰 옷 말고", "**먼지색** 입고 가기"],
+  sources=["Adrian Betteridge  —  \"Strade Bianche-30 (51963366107)\", \"-24 (51964654559)\", \"-25 (51964654379)\", \"-34 (51964928090)\", \"-41 (51964370971)\"  (CC BY 2.0)"],
+  tags="#스트라데비안케 #stradebianche #토스카나 #시에나 #그래블 #원데이클래식 #로드바이크 #자전거스타그램"),
+"17_brooks": dict(
+  no="№17", title=["타면 탈수록", "내 것이 되는 안장"], sub="BROOKS ENGLAND  ·  LEATHER SADDLES", date="2026.12.28",
+  intro=["가죽 안장의 대명사, 영국 **브룩스**", "두꺼운 소가죽을 철 프레임에 리벳으로 고정", "타면 탈수록 몸에 맞게 길들여져요"],
+  sections=[
+    ("01", "오늘의 피드 컷", [["out/br1.jpg", "out/br3.jpg"]], ["가죽 태그 스타일", "크림 바느질 · 황동 구멍 · **눌러 찍은 글씨**"]),
+    ("02", "B17과 티타늄", [[(BR + "A_Brooks_Genuine_Leather_Saddle.jpg", None), (BR + "Brooks_B17-Titanium.jpg", None)]], ["상자째 새 **B17**, 스패너는 장력 볼트용", "레일까지 티타늄으로 가볍게"]),
+    ("03", "리벳과 뒷면", [[(BR + "Brooks_Professional.jpg", None), (BR + "Brooks_saddle_underside.jpg", None)]], ["프로페셔널의 큼직한 **구리 리벳**", "뒤집으면 철 프레임 + 장력 볼트"]),
+    ("04", "다 닳을 때까지", [[(BR + "Heinz_Stücke_-_verschlissene_Brooks-Sättel_(Glauchau_2015).jpg", None)]], ["여행가 **하인츠 슈튀케**가", "세계 여행 동안 다 닳도록 탄 안장들"]),
+  ],
+  msg=["처음 1,000km는", "**엉덩이가** 길들이는 중"],
+  sources=["moto_club4ag (Flickr)  —  \"A Brooks Genuine Leather Saddle\"  (CC BY 2.0)", "OhWeh  —  \"Brooks B17-Titanium\"  (CC BY-SA 2.5)", "javelina_in_austin (Flickr)  —  \"Brooks Professional\"  (CC BY-SA 2.0)", "Qwfp  —  \"Brooks saddle underside\"  (CC BY-SA 3.0)", "malenki  —  \"Heinz Stücke - verschlissene Brooks-Sättel (Glauchau 2015)\"  (CC BY-SA 3.0)", "CC BY-SA 사진의 보정·편집본은 같은 라이선스로 공유합니다."],
+  tags="#브룩스안장 #brookssaddle #가죽안장 #B17 #빈티지자전거 #클래식자전거 #로드바이크 #자전거스타그램"),
+"18_ventoux": dict(
+  no="№18", title=["바람의 산", "몽 방투"], sub="MONT VENTOUX  ·  1,909 m  ·  PROVENCE", date="2026.12.29",
+  intro=["프랑스 프로방스, 정상 표지판 기준 **1,909m**", "나무 없는 하얀 돌산, '달 표면' 같은 풍경", "꼭대기 빨간·흰 탑이 트레이드마크"],
+  sections=[
+    ("01", "오늘의 피드 컷", [["out/vx1.jpg", "out/vx4.jpg"]], ["등고선 지도 스타일", "흰 등고선 · **▲ 표시** · 자간 넓은 라벨"]),
+    ("02", "하얀 돌산 오르막", [[(VX + "160922-Ventoux-07.jpg", None)]], ["굽이굽이 올라가는 라이더들", "톰 심프슨 추모비 근처"]),
+    ("03", "투르 드 프랑스 2025", [[(VX + "Tour_de_France_2025_Mont_Ventoux.jpg", None)]], ["16구간 방투 오르막", "빙에고르와 **노란 저지 포가차르**"]),
+    ("04", "정상 인증샷", [[(VX + "Sommet_du_Ventoux.jpg", None)]], ["Sommet du Ventoux **1909 m**", "세 방향 하루에 다 오르면 '시글레'"]),
+  ],
+  msg=["바람 부는 날엔", "**내리막도** 페달 밟기"],
+  sources=["Celeda  —  \"Sommet du Mont Ventoux au soleil couchant\"  (CC BY-SA 4.0)", "BlueBreezeWiki  —  \"160922-Ventoux-07\"  (CC BY-SA 3.0)", "Wompratte  —  \"Tour de France 2025 Mont Ventoux\"  (CC0)", "Ludovic Péron  —  \"Mini borne routière, Cinglés du Mont Ventoux\"  (CC BY-SA 4.0)", "Sdo216  —  \"Sommet du Ventoux\"  (CC BY-SA 4.0)", "CC BY-SA 사진의 보정·편집본은 같은 라이선스로 공유합니다."],
+  tags="#몽방투 #montventoux #투르드프랑스 #프로방스 #업힐 #등산라이딩 #로드바이크 #자전거스타그램"),
+})
+
 if __name__ == "__main__":
     posts.POSTS.update(POSTS)
     for k in sys.argv[2:] or list(POSTS):

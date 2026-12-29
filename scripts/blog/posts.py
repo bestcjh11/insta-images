@@ -136,8 +136,15 @@ P["06_roubaix"]["sections"] = [
 ]
 P["06_roubaix"]["sources"] = ["Felouch Kotek  —  \"Paris-Roubaix 2021 KM39 Gianni Moscon.jpg\"  (CC BY-SA 4.0)", "Felouch Kotek  —  \"Paris-Roubaix 2021 KM39 Greg Van Avermaet.jpg\"  (CC BY-SA 4.0)", "Felouch Kotek  —  \"Paris-Roubaix 2024 secteur 12 groupe de chasse.jpg\"  (CC0)", "보정·편집 이미지도 원본과 같은 라이선스로 공유합니다."]
 
+BLOCK_COLORS = [(255, 76, 20), (20, 150, 160), (222, 58, 128), (88, 86, 214)]
+
+
 def build(key, out):
-    p = POSTS[key]; pg = Page()
+    import blog
+    p = POSTS[key]
+    # 10개 단위로 포인트 색 변경: №01~10 레이싱 오렌지, №11~20 틸, №21~30 마젠타 ...
+    n = int(p["no"].lstrip("№")); blog.ACC = BLOCK_COLORS[min((n - 1) // 10, len(BLOCK_COLORS) - 1)]
+    pg = Page()
     pg.header(p["no"], p["title"], p["sub"], p["date"])
     pg.text(p["intro"]); pg.divider()
     for num, title, photo_rows, lines in p["sections"]:
