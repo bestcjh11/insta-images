@@ -1,14 +1,15 @@
 """위키미디어 커먼즈 자유 라이선스 사진.
 검색: python3 -I commons.py search "검색어" [...]     분류: python3 -I commons.py cat "An Se-young" [...] (검색이 혼잡할 때)     받기: python3 -I commons.py get <폴더> "File:이름.jpg" [...]"""
 import json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
-UA = {"User-Agent": "PersonalInstaFeed/1.0 (personal non-commercial use)"}
+# 위키미디어 정책상 연락처가 필요하다. 사용자가 공개 인스타 아이디를 쓰기로 정했다(전화번호·이메일 금지)
+UA = {"User-Agent": "WippSportsFeed/1.0 (personal non-commercial use; contact: https://www.instagram.com/wipp.sports/)"}
 FREE = re.compile(r"^(CC0|Public domain|PDM|CC BY(-SA)? \d)", re.I)   # NC·ND는 걸리지 않음
 def get(u):
     for i in range(5):
         try: return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()
         except urllib.error.HTTPError as e:
             if e.code != 429: raise
-            if i == 4: sys.exit("커먼즈 호출 제한(429)이 계속됨. 몇 분 뒤 다시 시도하세요.")
+            if i == 4: raise SystemExit("커먼즈 호출 제한(429)이 계속됨. 몇 분 뒤 다시 시도: " + u[:120])
             time.sleep(min(60, int(e.headers.get("Retry-After") or 0) or 8 * (i + 1)))
 def info(p):
     p = {"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": "1920",
@@ -39,8 +40,11 @@ else:
     for t, ii, v in info({"titles": "|".join(sys.argv[3:])}):
         if not FREE.match(v("LicenseShortName")): print("라이선스 제외:", line(t, ii, v)); continue
         f = os.path.join(d, re.sub(r"[^\w.-]+", "_", t[5:])[-90:])
-        u = ii.get("thumburl") or ii["url"]
-        if "/thumb/" not in u:  # 1920보다 작은 원본은 제한이 심해서 표준 크기 썸네일로 받는다
-            w = next((w for w in (1280, 960, 500, 330, 250) if w < ii["width"]), None)
-            if w: u = re.sub(r"/commons/(./../)([^/?]+)(\?.*)?$", lambda m: f"/commons/thumb/{m[1]}{m[2]}/{w}px-{m[2]}", u)
-        open(f, "wb").write(get(u)); print(f, "||", line(t, ii, v)); time.sleep(1)
+        # API가 주는 썸네일 주소(thumb.wikimedia.org)는 막혀 있어 upload 주소를 직접 만든다
+        u = ii["url"].split("?")[0]; w = next((w for w in (1920, 1280, 960, 500, 330, 250) if w < ii["width"]), None)
+        if w: u = re.sub(r"/commons/(./../)([^/]+)$", lambda m: f"/commons/thumb/{m[1]}{m[2]}/{w}px-{m[2]}", u)
+        if not os.path.exists(f) or not os.path.getsize(f):
+            try: b = get(u)
+            except (OSError, SystemExit) as e: print("실패(나중에 다시):", t, e); continue
+            open(f, "wb").write(b); time.sleep(2)
+        print(f, "||", line(t, ii, v))
