@@ -4,9 +4,12 @@
 네이버 블로그(wooinpapa) 글을 함께 만든다. PC 세션 "02 Instagram 피드 (song.on.air)"에서 하던 일을 휴대폰(클라우드)에서도 하도록 옮긴 것이다.
 
 ## 순서
-1. **준비**: `apt-get update && apt-get install -y fonts-nanum fonts-nanum-extra fonts-noto-cjk fonts-noto-color-emoji`. 작업 폴더는 스크래치패드.
+0. **환경**: 휴대폰에서 새 세션을 열 때 **insta-song** 환경과 이 저장소를 고른다(유튜브·멜론 접속 허용, 폰트 자동 설치).
+1. **준비**: 폰트가 없을 때만 `apt-get update && apt-get install -y fonts-nanum fonts-nanum-extra fonts-noto-cjk fonts-noto-color-emoji`. 작업 폴더는 스크래치패드.
 2. **사실 확인**: 발매일·앨범·작사·작곡, 노래 이야기 2~3개를 웹 검색으로 확인한다. 확인 안 된 것은 쓰지 않고, 근거 링크를 채팅에 보여준다.
 3. **표지 사진**: 공식 유튜브 썸네일(`https://i.ytimg.com/vi/<영상ID>/maxresdefault.jpg`, 없으면 `hqdefault.jpg`) 또는 멜론 앨범 표지.
+   멜론 표지: `curl -sL -A "Mozilla/5.0" "https://www.melon.com/song/detail.htm?songId=<번호>"`의 `og:image`(500px).
+   유튜브 채널 확인: `https://www.youtube.com/oembed?format=json&url=<영상 주소>`의 `author_name`(영상 페이지 자체는 302로 막힐 수 있음).
    사이트가 막혀 있으면 사용자에게 앨범 표지 캡처를 보내 달라고 한다. 이미지 출처를 `credit`에 적는다.
    유튜브 링크는 공식 채널(가수, 소속사, 발매사) 것만 쓴다.
 4. **만들기**: `scripts/song/example.json`을 본떠 `song.json`을 쓰고
