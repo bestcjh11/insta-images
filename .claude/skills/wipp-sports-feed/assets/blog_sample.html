@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko" style="background:#ff00ff"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"BHS";src:url("file:///usr/share/fonts/truetype/nanum/NanumSquareEB.ttf")}
+@font-face{font-family:"INTER";src:url("file:///usr/share/fonts/opentype/inter/InterDisplay-Black.otf")}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:860px;background:#0d1117;color:#e9edf2;font-family:"Noto Sans CJK KR",sans-serif;font-size:21px;line-height:1.85;overflow:hidden}
+.emo{font-family:"Noto Color Emoji";font-style:normal}
+.lime{color:#c6ff3d}.org{color:#ff6b2c}.dim{color:#8b96a5}
+b{font-weight:800;color:#fff}
+.hl{background:linear-gradient(transparent 58%,rgba(198,255,61,.38) 58%);color:#fff;font-weight:800}
+.hl2{background:linear-gradient(transparent 58%,rgba(255,107,44,.45) 58%);color:#fff;font-weight:800}
+
+/* HERO */
+.hero{position:relative;height:720px;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.15) contrast(1.1) brightness(.55)}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(115deg,rgba(13,17,23,.95) 0 38%,rgba(13,17,23,.2) 70%,rgba(255,107,44,.25));}
+.hero .speed{position:absolute;z-index:2;right:-60px;top:80px;width:520px;height:420px;background:repeating-linear-gradient(-62deg,rgba(198,255,61,.0) 0 26px,rgba(198,255,61,.22) 26px 30px);clip-path:polygon(30% 0,100% 0,70% 100%,0 100%)}
+.hero .in{position:relative;z-index:3;padding:56px 54px}
+.kicker{display:inline-block;font-family:"INTER";font-weight:900;font-size:17px;letter-spacing:4px;background:#c6ff3d;color:#0d1117;padding:6px 18px;transform:skewX(-14deg)}
+.kicker span{display:inline-block;transform:skewX(14deg)}
+.date{font-family:"INTER";font-weight:700;letter-spacing:3px;color:#c6ff3d;font-size:17px;margin:20px 0 6px}
+.hero h1{font-family:"BHS";font-weight:400;font-size:112px;line-height:1.02;color:#fff;letter-spacing:-1px;transform:skewX(-6deg);text-shadow:6px 6px 0 rgba(255,107,44,.85)}
+.hero h1 em{font-style:normal;color:#c6ff3d}
+.hero .sub{font-family:"BHS";font-size:34px;color:#fff;margin-top:20px;transform:skewX(-6deg)}
+.board{position:absolute;z-index:3;left:54px;right:54px;bottom:46px;display:flex;align-items:center;background:rgba(10,13,18,.88);border-left:10px solid #ff6b2c;padding:20px 30px}
+.board .t{flex:1;font-family:"BHS";font-size:30px;color:#fff}
+.board .t small{display:block;font-family:"Noto Sans CJK KR";font-size:16px;color:#8b96a5;line-height:1.3}
+.board .t.r{text-align:right}
+.board .sc{font-family:"INTER";font-weight:900;font-size:76px;line-height:1;padding:0 28px;color:#fff}
+.board .sc i{font-style:normal;color:#c6ff3d}
+.board .ft{position:absolute;top:-16px;left:50%;transform:translateX(-50%) skewX(-14deg);background:#c6ff3d;color:#0d1117;font-family:"INTER";font-weight:900;font-size:14px;letter-spacing:3px;padding:3px 16px}
+
+.wrap{padding:0 54px}
+.intro{padding:52px 54px 20px;font-size:22px}
+.intro p+p{margin-top:12px}
+
+/* SECTION HEADER */
+.sec{margin:70px 0 26px;position:relative}
+.sec .no{font-family:"INTER";font-weight:900;font-size:96px;line-height:.9;color:transparent;-webkit-text-stroke:2px #ff6b2c;transform:skewX(-10deg);display:inline-block}
+.sec h2{font-family:"BHS";font-weight:400;font-size:46px;color:#fff;margin-top:-22px;margin-left:66px;transform:skewX(-6deg);display:inline-block;background:#0d1117;padding-right:16px}
+.sec .bar{height:6px;margin-top:12px;background:linear-gradient(90deg,#c6ff3d 0 30%,#ff6b2c 30% 45%,transparent 45%)}
+
+/* PHOTO */
+.ph{position:relative;margin:18px 0 8px;clip-path:polygon(0 0,100% 0,100% 88%,94% 100%,0 100%);}
+.ph img{display:block;width:100%;filter:saturate(1.12) contrast(1.08)}
+.ph .tag{position:absolute;left:0;top:22px;background:#ff6b2c;color:#fff;font-family:"BHS";font-size:22px;padding:4px 20px 4px 18px;clip-path:polygon(0 0,100% 0,92% 100%,0 100%)}
+.cap{font-size:15px;color:#8b96a5;margin-bottom:16px}
+p.t{margin:14px 0}
+
+/* TIMELINE */
+.tl{position:relative;margin:26px 0 10px 14px;padding-left:44px;border-left:4px solid #2a3340}
+.ev{position:relative;margin:0 0 24px}
+.ev:before{content:"";position:absolute;left:-55px;top:12px;width:18px;height:18px;background:#2a3340;transform:rotate(45deg)}
+.ev.goal:before{background:#c6ff3d;box-shadow:0 0 18px #c6ff3d}
+.ev.opp:before{background:#ff6b2c}
+.ev .m{font-family:"INTER";font-weight:900;font-size:34px;color:#fff;display:inline-block;width:110px}
+.ev.goal .m{color:#c6ff3d}
+.ev .d{display:inline-block;vertical-align:top;width:560px;padding-top:4px}
+.ev .s{display:inline-block;font-family:"INTER";font-weight:800;font-size:15px;background:#1c2430;color:#c6ff3d;padding:0 10px;margin-left:8px;letter-spacing:1px}
+.burst{margin:22px 0;background:#c6ff3d;color:#0d1117;font-family:"BHS";font-size:40px;text-align:center;padding:16px 0;transform:skewX(-10deg)}
+.burst span{display:inline-block;transform:skewX(10deg)}
+
+/* STATS */
+.player{display:flex;gap:30px;align-items:stretch;margin-top:20px}
+.pc{width:250px;flex:none;background:linear-gradient(160deg,#1c2430,#0d1117);border:2px solid #c6ff3d;padding:14px;position:relative}
+.pc img{width:100%;display:block;filter:contrast(1.08) saturate(1.1)}
+.pc .nm{font-family:"BHS";font-size:30px;color:#fff;margin-top:10px;line-height:1.2}
+.pc .ps{font-size:14px;color:#8b96a5;line-height:1.5}
+.pc .no9{position:absolute;right:12px;top:6px;font-family:"INTER";font-weight:900;font-size:22px;color:#c6ff3d}
+.grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.st{background:#161c25;border-top:5px solid #ff6b2c;padding:16px 18px;line-height:1.35}
+.st:nth-child(2n){border-top-color:#c6ff3d}
+.st .v{font-family:"INTER";font-weight:900;font-size:56px;color:#fff;line-height:1.05}
+.st .v small{font-family:"BHS";font-size:24px;margin-left:4px}
+.st .k{font-size:16px;color:#aab4c0;margin-top:6px}
+
+/* TABLE BARS */
+.rk{margin:24px 0 8px}
+.row{display:flex;align-items:center;margin:12px 0}
+.row .n{width:190px;font-family:"BHS";font-size:24px}
+.row .b{height:44px;background:#2a3340;display:flex;align-items:center;justify-content:flex-end;padding-right:14px;font-family:"INTER";font-weight:900;font-size:24px;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%)}
+.row.me .b{background:linear-gradient(90deg,#ff6b2c,#ffb02c);color:#0d1117}
+.row.me .n{color:#ff6b2c}
+
+.opinion{margin-top:24px;border:2px dashed #3a4554;padding:22px 26px;position:relative}
+.opinion .lb{position:absolute;top:-17px;left:22px;background:#0d1117;padding:0 10px;font-family:"BHS";font-size:22px;color:#c6ff3d}
+
+.src{margin:70px 54px 0;background:#161c25;padding:26px 30px;font-size:15px;line-height:1.75;color:#aab4c0}
+.src h3{font-family:"BHS";font-weight:400;font-size:22px;color:#fff;margin-bottom:6px}
+.sign{padding:46px 54px 60px;text-align:right;font-family:"BHS";font-size:28px;color:#fff}
+.sign span{color:#c6ff3d}
+.endbar{height:14px;background:repeating-linear-gradient(-45deg,#c6ff3d 0 18px,#0d1117 18px 36px)}
+</style></head><body>
+<style>
+.res{display:flex;align-items:center;gap:22px;background:#161c25;margin:14px 0;padding:16px 22px;border-left:8px solid #c6ff3d}
+.res.l{border-left-color:#ff6b2c}
+.res .k{font-family:"INTER";font-weight:900;font-size:46px;width:60px;text-align:center;color:#c6ff3d}
+.res.l .k{color:#ff6b2c}
+.res .nm{flex:1;font-family:"BHS";font-size:30px;color:#fff;line-height:1.3}
+.res .nm small{display:block;font-family:"Noto Sans CJK KR";font-size:16px;color:#8b96a5}
+.res .r{font-family:"BHS";font-size:30px;color:#c6ff3d}.res.l .r{color:#ff6b2c}
+.fb{margin:22px 0;background:#0a0d12;border:2px solid #2a3340;padding:18px 30px}
+.fb .ln{display:flex;align-items:center;font-family:"BHS";font-size:34px;color:#fff;padding:8px 0}
+.fb .ln+.ln{border-top:1px solid #2a3340;color:#8b96a5}
+.fb .ln span{flex:1}
+.fb .ln i{font-style:normal;font-family:"INTER";font-weight:900;font-size:48px;width:110px;text-align:center}
+.fb .ln:first-child i{color:#c6ff3d}
+.fb .hd{display:flex;font-family:"Noto Sans CJK KR";font-size:15px;color:#8b96a5}.fb .hd span{flex:1}.fb .hd b{width:110px;text-align:center;color:#8b96a5;font-weight:400}
+</style>
+
+<style>
+.fb .ln.hot{color:#c6ff3d}
+.fb .ln.hot i{color:#c6ff3d}
+.cardimg{display:block;width:100%;border:2px solid #22303f}
+.ev .m{width:150px;font-size:30px;white-space:nowrap}.ev .d{width:520px}
+</style>
+<div class="hero">
+  <img src="arena.jpg">
+  <div class="speed"></div>
+  <div class="in">
+    <div class="kicker"><span>SPORTS BRIEFING</span></div>
+    <div class="date">2026.12.21 · KBO STOVE LEAGUE</div>
+    <h1>박동원,<br><em>잠실 옆집으로.</em></h1>
+    <div class="sub">LG 떠나 두산과 FA 4년 최대 50억 <span class="emo">⚾</span></div>
+  </div>
+  <div class="board">
+    <div class="ft">FA OFFICIAL</div>
+    <div class="t">LG<small>트윈스 · 2023~2026</small></div>
+    <div class="sc">4<i>년</i>50<i>억</i></div>
+    <div class="t r">두산<small>베어스 · 내년부터</small></div>
+  </div>
+</div>
+
+<div class="intro">
+  <p>오늘 스포츠 소식은 야구, 프로야구 스토브리그입니다 <span class="emo">⚾</span></p>
+  <p>LG 트윈스의 안방을 지키던 포수 박동원이<br>
+  <span class="hl">두산 베어스와 4년 최대 50억 원</span>에 계약했어요.<br>
+  같은 잠실구장을 쓰는 <span class="hl2">라이벌 팀으로의 이적</span>이라 더 눈길이 갔습니다.<br>한 번에 정리해 봤어요.</p>
+</div>
+
+<div class="wrap">
+
+  <div class="sec"><div class="no">01</div><h2>계약 내용</h2><div class="bar"></div></div>
+  <img class="cardimg" src="card2.jpg">
+  <div class="cap">계약 내용을 그림으로 정리했어요. 실제 계약서가 아니에요.</div>
+  <p class="t">두산은 <b>12월 21일</b> 계약을 공식 발표했어요.<br>
+  계약금 <b>26억</b>, 연봉 총액 <b>12억</b>, 인센티브 <b>12억</b> 원으로,<br>
+  인센티브를 뺀 보장액은 <span class="hl">38억 원</span>입니다.<br>
+  박동원은 구단을 통해 "두산에서 나를 정말 필요로 한다는 진심을 느껴서<br>이적을 결정했다"고 밝혔어요.</p>
+
+  <div class="sec"><div class="no">02</div><h2>걸어온 길</h2><div class="bar"></div></div>
+  <div class="tl">
+    <div class="ev"><span class="m">2009</span><span class="d"><b>히어로즈 입단</b><br>2차 3라운드 전체 19순위</span></div>
+    <div class="ev"><span class="m">2022</span><span class="d"><b>KIA 타이거즈로 트레이드</b></span></div>
+    <div class="ev goal"><span class="m">2023</span><span class="d"><b>LG 트윈스, FA 4년 65억</b><br>2023·2025 통합 우승</span></div>
+    <div class="ev goal"><span class="m">2026.12</span><span class="d"><b>두산 베어스, FA 4년 최대 50억</b></span></div>
+  </div>
+  <div class="burst"><span>4번째 팀 · 같은 잠실구장</span></div>
+  <div class="cap">LG와의 첫 FA 계약(4년 65억)은 스포티비뉴스 보도 기준이에요.</div>
+
+  <div class="sec"><div class="no">03</div><h2>기록으로 보기</h2><div class="bar"></div></div>
+  <div class="fb">
+    <div class="hd"><span>KBO 1군 15시즌 통산</span><b>기록</b><b></b></div>
+    <div class="ln"><span>경기</span><i>1553</i><i></i></div>
+    <div class="ln"><span>타율</span><i>.254</i><i></i></div>
+    <div class="ln"><span>안타</span><i>1147</i><i></i></div>
+    <div class="ln hot"><span>홈런</span><i>190</i><i></i></div>
+    <div class="ln"><span>타점</span><i>751</i><i></i></div>
+    <div class="ln"><span>OPS</span><i>.765</i><i></i></div>
+  </div>
+  <p class="t">최근 4시즌 홈런은 <b>20 · 20 · 22 · 14개</b>, 합계 76개예요.<br>
+  2019년부터 올해까지 <span class="hl">8시즌 연속 두 자릿수 홈런</span>을 쳤고,<br>
+  2023~2025년에는 리그 포수 수비 이닝 1위를 했어요.<br>
+  다만 올해는 128경기 타율 .225, 14홈런, 56타점으로 조금 아쉬웠습니다.</p>
+  <div class="cap">연도별 홈런·수비 이닝은 OSEN, 연속 두 자릿수 홈런은 뉴시스, 올해 성적은 스포티비뉴스 보도 기준이에요.</div>
+
+  <div class="sec"><div class="no">04</div><h2>LG가 놓친 이유</h2><div class="bar"></div></div>
+  <div class="ph"><img src="pano.jpg"><div class="tag">JAMSIL</div></div>
+  <div class="cap">잠실야구장 (2017년 모습, 이번 소식 사진 아님)</div>
+  <p class="t">OSEN에 따르면 LG는 <b>3년</b>, 두산은 <b>4년</b>을 제시했어요.<br>
+  박동원은 21일 오전 LG와 만나기로 했지만,<br>
+  <span class="hl2">그 전날 저녁 이미 두산과 계약</span>을 마쳤다고 해요.<br>
+  LG는 다른 포수를 더 영입하지 않고 지금 선수들로 꾸려 간다는 입장이에요.</p>
+
+  <div class="sec"><div class="no">05</div><h2>다음 포인트</h2><div class="bar"></div></div>
+  <p class="t">정든 잠실구장은 올 시즌을 끝으로 철거되고,<br>
+  내년부터 5년간 LG와 두산은 올림픽주경기장을 고친<br><span class="hl">임시구장을 함께</span> 써요. (스포츠조선 보도)</p>
+  <p class="t">두산에는 이미 <b>양의지</b>가 있어요.<br>
+  두 선수가 안방과 지명타자 역할을 나눠 맡을 것으로 전해졌습니다.<br>
+  박동원은 "의지 형에게 많이 물어보고 도움을 받으려 한다"고 했어요.</p>
+  <div class="opinion"><div class="lb">개인 생각</div>
+    이사를 했는데 바로 옆집이에요.<br>
+    내년 잠실 라이벌전에서 <span class="hl">LG 팬들 앞에 두산 유니폼을 입고 서는 첫 타석</span>이<br>
+    벌써부터 기다려집니다.<br>
+    같이 지켜봐요 <span class="emo">👀</span>
+  </div>
+
+</div>
+
+<div class="src">
+  <h3>참고 · 출처</h3>
+  기사: 스타뉴스(김우종 기자), OSEN(이후광·한용섭 기자), 스포티비뉴스(박승환 기자), 뉴시스(박윤서 기자) 2026.12.21 보도를 맞춰 봤습니다.<br>
+  임시구장: 스포츠조선(김용 기자, 2026.12.20)<br>
+  사진: Doosan Bears vs LG Twins (2) – Christophe95 / Wikimedia Commons / CC BY-SA 4.0<br>
+  Jamsil Baseball Stadium panorama (April 28 2017) – Cyberdoomslayer / Wikimedia Commons / CC BY-SA 4.0<br>
+  사진은 색 보정을 했고, 보정한 사진도 CC BY-SA 4.0으로 공유합니다. 계약서 그림은 직접 그렸습니다.
+</div>
+<div class="sign">― WIPP SPORTS <span>스포츠 브리핑</span> <span class="emo">⚡</span></div>
+<div class="endbar"></div>
+</body></html>
